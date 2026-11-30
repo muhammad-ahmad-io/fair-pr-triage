@@ -2,7 +2,7 @@
 //
 // Builds:
 // - default (served by FastAPI): calls /api/... on the same host.
-// - VITE_API_BASE=https://... : calls a FastAPI server on another host (e.g. the Hugging Face Space).
+// - VITE_API_BASE=https://... : calls a FastAPI server on another host (e.g. the Render service).
 // - VITE_STATIC=1 with no API base: a static demo (Firebase Hosting) that reads saved example results from /data/.
 const BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
 const STATIC = import.meta.env.VITE_STATIC === '1' && !BASE
@@ -52,6 +52,22 @@ const liveApi = {
   ask: (question) => call('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) }),
 }
 
-export const api = STATIC ? staticApi : liveApi
+// Static site with a remote server (VITE_STATIC=1 + VITE_API_BASE): saved examples answer instantly,
+// anything else goes to the server, which may need up to a minute to wake on a free host.
+const HYBRID = import.meta.env.VITE_STATIC === '1' && !!BASE
+const savedOr = (fromSaved, fromLive) => (...args) => fromSaved(...args).catch(() => fromLive(...args))
+const hybridApi = {
+  health: () => {
+    fetch(BASE + '/api/health').catch(() => {})
+    return saved('health.json').catch(() => liveApi.health())
+  },
+  insights: savedOr(staticApi.insights, liveApi.insights),
+  analyze: savedOr(staticApi.analyze, liveApi.analyze),
+  explain: savedOr(staticApi.explain, liveApi.explain),
+  queue: savedOr(staticApi.queue, liveApi.queue),
+  ask: savedOr(staticApi.ask, liveApi.ask),
+}
+
+export const api = STATIC ? staticApi : HYBRID ? hybridApi : liveApi
 
 export const pct = (x, digits = 0) => `${(x * 100).toFixed(digits)}%`
