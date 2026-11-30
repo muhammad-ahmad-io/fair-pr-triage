@@ -90,7 +90,7 @@ function ReviewCard({ media }) {
 
 // ------------------------------------------------------------------ 3D headline and explainer
 
-const REPO = 'https://github.com/malikahmix/fair-pr-triage'
+const REPO = 'https://github.com/muhammad-ahmad-io/fair-pr-triage'
 
 function Eyebrow() {
   const calm = useCalm()
@@ -185,7 +185,7 @@ jobs:
   triage:
     runs-on: ubuntu-latest
     steps:
-      - uses: malikahmix/fair-pr-triage@v0.1.0`
+      - uses: muhammad-ahmad-io/fair-pr-triage@v0.1.0`
 
 function Explainer() {
   const [copied, setCopied] = useState(false)

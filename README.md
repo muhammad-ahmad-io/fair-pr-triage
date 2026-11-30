@@ -29,7 +29,7 @@ jobs:
   triage:
     runs-on: ubuntu-latest
     steps:
-      - uses: malikahmix/fair-pr-triage@v0.1.0
+      - uses: muhammad-ahmad-io/fair-pr-triage@v0.1.0
 ```
 
 Each new PR then gets an entry in the workflow's job summary:
@@ -69,7 +69,7 @@ Each new PR then gets an entry in the workflow's job summary:
 ## Try it locally
 
 ```bash
-pip install "fair-pr-triage[demo] @ git+https://github.com/malikahmix/fair-pr-triage"
+pip install "fair-pr-triage[demo] @ git+https://github.com/muhammad-ahmad-io/fair-pr-triage"
 export GITHUB_TOKEN=...                      # a token with public-repository read access
 python -m fair_pr_triage.action.main --url https://github.com/owner/repo/pull/123   # prints the result
 export GEMINI_API_KEY=...                    # optional: AI explanations
@@ -158,7 +158,7 @@ Good places to start: support for more repository sizes, recalibration tooling f
 
 ## Maintainer
 
-**Malik Muhammad Ahmad**: [GitHub @malikahmix](https://github.com/malikahmix) · [malik.mahmad.official@gmail.com](mailto:malik.mahmad.official@gmail.com) · [LinkedIn](https://www.linkedin.com/in/malik-ahmad-758774299/)
+**Malik Muhammad Ahmad**: [GitHub @muhammad-ahmad-io](https://github.com/muhammad-ahmad-io) · [malik.mahmad.official@gmail.com](mailto:malik.mahmad.official@gmail.com) · [LinkedIn](https://www.linkedin.com/in/malik-ahmad-758774299/)
 
 Co-author: **Faizan Ali**.
 

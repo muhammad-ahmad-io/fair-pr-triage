@@ -17,7 +17,7 @@ jobs:
   triage:
     runs-on: ubuntu-latest
     steps:
-      - uses: malikahmix/fair-pr-triage@v0.1.0
+      - uses: muhammad-ahmad-io/fair-pr-triage@v0.1.0
         with:
           comment: "false"     # default: results go to the job summary only, contributors never see a score
           label: ""            # e.g. "triage: review later" to label low-priority PRs; empty = never label

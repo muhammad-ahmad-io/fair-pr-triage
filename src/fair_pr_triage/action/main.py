@@ -44,7 +44,7 @@ def render_comment(res: dict) -> str:
     lines += ["", "</details>", "",
               "<sub>This score is a hint for ordering the review queue, not a judgement of the contributor or the code. "
               "It uses only information visible when the PR was opened. "
-              "[How it works](https://github.com/malikahmix/fair-pr-triage#how-it-works)</sub>"]
+              "[How it works](https://github.com/muhammad-ahmad-io/fair-pr-triage#how-it-works)</sub>"]
     return "\n".join(lines)
 
 

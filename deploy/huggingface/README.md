@@ -19,6 +19,6 @@ repository's queue, explore the evaluation and the fairness trade-off, or ask qu
 The ML model makes every score; an optional Gemini layer only rewords the model's output and is checked
 for invented numbers. Fair PR Triage never closes a pull request.
 
-Source: https://github.com/malikahmix/fair-pr-triage
+Source: https://github.com/muhammad-ahmad-io/fair-pr-triage
 
-Maintained by Malik Muhammad Ahmad ([GitHub](https://github.com/malikahmix), [LinkedIn](https://www.linkedin.com/in/malik-ahmad-758774299/)), with Faizan Ali.
+Maintained by Malik Muhammad Ahmad ([GitHub](https://github.com/muhammad-ahmad-io), [LinkedIn](https://www.linkedin.com/in/malik-ahmad-758774299/)), with Faizan Ali.

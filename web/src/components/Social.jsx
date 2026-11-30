@@ -1,6 +1,6 @@
 // Brand marks drawn inline (lucide no longer ships brand icons).
-export const GITHUB = 'https://github.com/malikahmix'
-export const REPO = 'https://github.com/malikahmix/fair-pr-triage'
+export const GITHUB = 'https://github.com/muhammad-ahmad-io'
+export const REPO = 'https://github.com/muhammad-ahmad-io/fair-pr-triage'
 export const LINKEDIN = 'https://www.linkedin.com/in/malik-ahmad-758774299/'
 
 export function GithubMark({ size = 18 }) {

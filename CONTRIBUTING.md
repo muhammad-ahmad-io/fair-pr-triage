@@ -5,7 +5,7 @@ Thanks for helping. First contributions are welcome here; that is the point of t
 ## Set up
 
 ```bash
-git clone https://github.com/malikahmix/fair-pr-triage
+git clone https://github.com/muhammad-ahmad-io/fair-pr-triage
 cd fair-pr-triage
 pip install -e ".[dev,train,demo]"
 pytest -q

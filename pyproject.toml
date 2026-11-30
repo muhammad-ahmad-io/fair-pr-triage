@@ -24,8 +24,8 @@ train = ["duckdb>=1.1", "pyarrow>=17", "xgboost>=2.1", "shap>=0.46", "scipy>=1.1
 dev = ["pytest>=8", "httpx>=0.27", "fair-pr-triage[demo]"]
 
 [project.urls]
-Repository = "https://github.com/malikahmix/fair-pr-triage"
-Issues = "https://github.com/malikahmix/fair-pr-triage/issues"
+Repository = "https://github.com/muhammad-ahmad-io/fair-pr-triage"
+Issues = "https://github.com/muhammad-ahmad-io/fair-pr-triage/issues"
 Maintainer = "https://www.linkedin.com/in/malik-ahmad-758774299/"
 
 [tool.setuptools.packages.find]

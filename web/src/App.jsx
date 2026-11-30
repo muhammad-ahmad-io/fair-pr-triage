@@ -159,7 +159,7 @@ export default function App() {
               <img src={`${GITHUB}.png?size=96`} alt="" width="48" height="48" className="h-12 w-12 rounded-full border border-line bg-surface2" />
               <div>
                 <div className="font-medium text-ink">Malik Muhammad Ahmad</div>
-                <div className="text-sm text-ink3">@malikahmix</div>
+                <div className="text-sm text-ink3">@muhammad-ahmad-io</div>
                 <a href="mailto:malik.mahmad.official@gmail.com" className="text-sm text-ink3 transition-colors hover:text-[var(--lime)]">malik.mahmad.official@gmail.com</a>
               </div>
             </div>
