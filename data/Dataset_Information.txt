@@ -1,0 +1,68 @@
+FAIR PR TRIAGE — DATASET INFORMATION
+====================================
+
+Dataset file: fair_pr_triage_v2.parquet (in this folder)
+SHA-256:      c9b0a76918bffe92cf6a80b7b74ef20c920fff6c6c8e12d38684b15cb57aeb16
+Built by:     Code/Python_Files/fair_pr_triage/data/build_dataset.py, then Code/Python_Files/fair_pr_triage/data/context_features.py (track-record features)
+Collected:    16 November 2026 (GitHub GraphQL API)
+
+SOURCES
+-------
+1. AIDev v5 — "AIDev: Studying AI Coding Agents on GitHub" (H. Li, H. Zhang, A. E. Hassan, MSR '26)
+   https://huggingface.co/datasets/hao-li/AIDev        Licence: CC-BY-4.0
+   Used for: choosing repositories and labelling AI-agent-authored pull requests.
+
+2. GitHub GraphQL API — https://docs.github.com/en/graphql
+   Used for: every pull request opened since 1 Dec 2024 in 50 sampled repositories
+   (rich PR details for the newest 1,000 per repo, plus a complete lightweight history pass of 88,112 PRs).
+
+SIZE
+----
+Rows:          11,628 pull requests (one row = one PR from an outside human contributor)
+Repositories:  49 (of 50 collected; 1 had no qualifying rows)
+Authors:       2,887
+Period:        1 Dec 2024 – 16 Oct 2026 (PRs at least 30 days old at collection time)
+Columns:       70 (identifiers, target, 48 model features, raw fields for rule baselines/demo, file paths for the text model)
+Model features: 48 independent features (target excluded), plus a text column built from title, description, file paths and branch
+
+POPULATION
+----------
+Included: PRs whose author GitHub reports as CONTRIBUTOR or NONE (outside contributors), human (non-bot) accounts.
+Excluded: repository owners, members, collaborators; bot accounts (Dependabot, Renovate, CI bots).
+
+TARGET VARIABLE
+---------------
+y_not_merged_30d = 1 if the PR was NOT merged within 30 days of being opened, else 0.
+Positive rate: 36.9% (4,296 of 11,628).
+A fixed 30-day horizon avoids right-censoring (recent PRs that would be rejected are still open at collection time).
+
+FEATURE GROUPS (all known when the PR is opened)
+-----------------------------------------------
+Size:            additions, deletions, changed_files, n_commits, test_files, doc_files, lockfiles
+Description:     title_len, body_len, body_lines, body_empty, body_has_code, body_has_checklist, body_has_url,
+                 body_links_issue, title_conventional, title_wip, title_docs_typo, n_linked_issues
+Author history:  author_prior_prs_repo, first_time_in_repo, author_account_age_days, author_followers
+AI agent:        is_agent, agent
+Repository:      repo_stars, repo_forks, repo_language, repo_prs_prev_7d
+Timing / CI:     created_hour_utc, created_dow, ci_state, is_draft
+Repo track record (strictly before the PR was opened):
+                 repo_prior_merge_rate_90d, repo_prior_resolved_90d, repo_newcomer_merge_rate_90d,
+                 repo_median_merge_hours_30d, repo_merges_prev_7d, repo_hours_since_last_merge,
+                 repo_open_outside_backlog, size_vs_repo_merged_median
+Author track record in the repo (strictly before the PR was opened):
+                 author_prior_merged_repo, author_prior_resolved_repo, author_prior_rejected_repo,
+                 author_last_outcome_repo, author_open_prs_repo, days_since_author_last_pr_repo,
+                 author_prior_merge_rate_repo
+
+NOT USED AS FEATURES (leakage)
+------------------------------
+authorAssociation (GitHub reports the author's status TODAY, which encodes the outcome),
+hours_to_close, y_closed_unmerged, state, author_prior_prs_any (depends on which repos were sampled),
+author_prior_merged_repo_approx.
+
+KNOWN LIMITATIONS
+-----------------
+- 50 repositories sampled from AIDev's 4,759 eligible ones; results may not generalise to all of GitHub.
+- Author history counts start at 1 Dec 2024; a contributor active only before that date counts as first-time.
+- Repository stars/forks/language come from AIDev's snapshot (12% missing for renamed repos).
+- "Not merged" includes PRs closed for reasons unrelated to quality (superseded, inactive).

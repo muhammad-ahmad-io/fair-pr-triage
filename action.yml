@@ -1,0 +1,42 @@
+name: "Fair PR Triage"
+description: "Rank incoming pull requests by how likely they are to go unmerged, with reasons, without penalising first-time contributors. Never closes PRs."
+author: "Malik Muhammad Ahmad, Faizan Ali"
+branding:
+  icon: "filter"
+  color: "blue"
+
+inputs:
+  token:
+    description: "GitHub token with pull-requests: write (the default GITHUB_TOKEN is enough)"
+    required: false
+    default: ${{ github.token }}
+  comment:
+    description: "If 'true', also post (and keep updated) a comment on the PR. Default: results go to the job summary only, so contributors never see a score."
+    required: false
+    default: "false"
+  label:
+    description: "Optional label to add when a PR lands in 'review later'. Empty (default) = never label."
+    required: false
+    default: ""
+  dry-run:
+    description: "If 'true', print the comment in the log instead of posting it"
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+    - name: Install Fair PR Triage
+      shell: bash
+      run: pip install --quiet "${{ github.action_path }}"
+    - name: Score the pull request
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_LABEL: ${{ inputs.label }}
+        INPUT_DRY_RUN: ${{ inputs.dry-run }}
+      run: python -m fair_pr_triage.action.main

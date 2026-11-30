@@ -1,0 +1,28 @@
+{
+  "budget": 0.2,
+  "threshold_high_rest": 0.6688,
+  "threshold_high_newcomer": 0.8762,
+  "threshold_low": 0.4531,
+  "fairness": "group-aware thresholds (equalised false-positive rate for first-time human contributors), chosen on training data",
+  "train_check": {
+    "fpr_newcomer": 0.033,
+    "fpr_rest": 0.068,
+    "flag_rate": 0.2
+  },
+  "model_name": "Logistic Regression",
+  "model_file": "model.joblib",
+  "hyperparameters": {
+    "C": 0.028585493941961918,
+    "l1_ratio": 1.0,
+    "solver": "saga"
+  },
+  "n_train": 8139,
+  "n_repos": 44,
+  "train_period": [
+    "2024-12-01",
+    "2026-08-16"
+  ],
+  "test_pr_auc": 0.7594,
+  "test_accuracy_at_accuracy_threshold": 0.8103,
+  "sklearn_version": "1.9.1"
+}

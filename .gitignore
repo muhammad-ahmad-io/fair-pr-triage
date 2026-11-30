@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+
+# Secrets — never commit tokens
+.env
+*.env
+.secrets/
+
+# Data and training outputs (rebuild with the scripts; the dataset is published as a release asset)
+/data/
+/outputs/
+*.parquet
+*.jsonl
+
+# The packaged deployed model IS committed: src/fair_pr_triage/artifacts/
+!src/fair_pr_triage/artifacts/*.joblib
+!src/fair_pr_triage/artifacts/*.json
+
+# Front end: dependencies are installed with npm; the built site (src/fair_pr_triage/web) IS committed
+node_modules/

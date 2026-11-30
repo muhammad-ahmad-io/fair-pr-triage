@@ -1,0 +1,1 @@
+{"model": "Logistic Regression", "n_train": 8139, "n_repos": 44, "train_period": ["2024-12-01", "2026-08-16"], "test_pr_auc": 0.7594, "thresholds": {"threshold_high_rest": 0.6688, "threshold_high_newcomer": 0.8762, "threshold_low": 0.4531}, "ai": true, "ai_model": "gemini-3.5-flash-lite", "media": {"logo": true, "hero_image": true, "hero_video": false}}

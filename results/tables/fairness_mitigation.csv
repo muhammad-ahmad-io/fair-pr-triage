@@ -1,0 +1,13 @@
+model,policy,FPR first-time humans,FPR everyone else,recall (not-merged caught),flag rate,precision
+Linear SVM (calibrated),single threshold,0.128,0.02,0.42,0.16,0.873
+Linear SVM (calibrated),group-aware,0.022,0.02,0.326,0.122,0.889
+Linear SVM (calibrated),"group-aware, same budget",0.022,0.042,0.412,0.163,0.837
+Logistic Regression + text,single threshold,0.119,0.02,0.386,0.148,0.865
+Logistic Regression + text,group-aware,0.013,0.02,0.302,0.113,0.884
+Logistic Regression + text,"group-aware, same budget",0.013,0.037,0.389,0.152,0.848
+MLP (neural net),single threshold,0.15,0.025,0.43,0.168,0.851
+MLP (neural net),group-aware,0.022,0.025,0.351,0.133,0.875
+MLP (neural net),"group-aware, same budget",0.022,0.041,0.412,0.163,0.84
+XGBoost,single threshold,0.168,0.023,0.408,0.16,0.844
+XGBoost,group-aware,0.022,0.023,0.29,0.112,0.862
+XGBoost,"group-aware, same budget",0.022,0.065,0.438,0.186,0.782

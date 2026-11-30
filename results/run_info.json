@@ -1,0 +1,128 @@
+{
+  "split": {
+    "rows_total": 11628,
+    "rows_train": 8139,
+    "rows_test": 3489,
+    "train_period": [
+      "2024-12-01 11:19:06+00:00",
+      "2026-08-16 08:23:05+00:00"
+    ],
+    "test_period": [
+      "2026-08-16 08:36:44+00:00",
+      "2026-10-16 18:52:33+00:00"
+    ],
+    "pos_rate_train": 0.38555105049760413,
+    "pos_rate_test": 0.33190025795356837,
+    "repos_train": 44,
+    "repos_test": 43,
+    "features": [
+      "additions",
+      "deletions",
+      "changed_files",
+      "n_commits",
+      "title_len",
+      "body_len",
+      "body_lines",
+      "n_linked_issues",
+      "test_files",
+      "doc_files",
+      "lockfiles",
+      "author_prior_prs_repo",
+      "repo_prs_prev_7d",
+      "author_account_age_days",
+      "author_followers",
+      "repo_stars",
+      "repo_forks",
+      "created_hour_utc",
+      "created_dow",
+      "is_agent",
+      "first_time_in_repo",
+      "is_draft",
+      "body_empty",
+      "body_has_code",
+      "body_links_issue",
+      "body_has_checklist",
+      "body_has_url",
+      "title_conventional",
+      "title_wip",
+      "title_docs_typo",
+      "agent",
+      "repo_language",
+      "ci_state",
+      "repo_prior_resolved_90d",
+      "repo_prior_merge_rate_90d",
+      "repo_newcomer_merge_rate_90d",
+      "repo_median_merge_hours_30d",
+      "repo_merges_prev_7d",
+      "repo_hours_since_last_merge",
+      "repo_open_outside_backlog",
+      "size_vs_repo_merged_median",
+      "author_prior_merged_repo",
+      "author_prior_resolved_repo",
+      "author_prior_rejected_repo",
+      "author_last_outcome_repo",
+      "author_open_prs_repo",
+      "days_since_author_last_pr_repo",
+      "author_prior_merge_rate_repo"
+    ]
+  },
+  "best_params": {
+    "Dummy (prior)": {},
+    "Logistic Regression": {
+      "model__C": 0.028585493941961918,
+      "model__l1_ratio": 1.0,
+      "model__solver": "saga"
+    },
+    "Logistic Regression + text": {
+      "model__C": 0.1683454924600351
+    },
+    "Gaussian Naive Bayes": {
+      "model__var_smoothing": 8.632008168602523e-11
+    },
+    "Decision Tree": {
+      "model__ccp_alpha": 1.0672476836323726e-06,
+      "model__max_depth": 11,
+      "model__min_samples_leaf": 53
+    },
+    "Random Forest": {
+      "model__max_depth": 10,
+      "model__max_features": 0.6779257921161397,
+      "model__min_samples_leaf": 15
+    },
+    "XGBoost": {
+      "model__colsample_bytree": 0.6460723242676091,
+      "model__learning_rate": 0.03476649150592621,
+      "model__max_depth": 7,
+      "model__min_child_weight": 1.4254028226462712,
+      "model__reg_lambda": 2.6480413128586635,
+      "model__subsample": 0.7529847965068651
+    },
+    "Linear SVM (calibrated)": {
+      "model__estimator__C": 0.24810409748678125
+    },
+    "MLP (neural net)": {
+      "model__alpha": 0.0027964859516062444,
+      "model__hidden_layer_sizes": [
+        64
+      ],
+      "model__learning_rate_init": 0.0007309539835912913
+    }
+  },
+  "budget": 0.2,
+  "seed": 42,
+  "quick": false,
+  "newcomer_features_removed_in_blind": [
+    "first_time_in_repo",
+    "author_prior_prs_repo",
+    "author_account_age_days",
+    "author_followers",
+    "author_prior_merged_repo",
+    "author_prior_resolved_repo",
+    "author_prior_rejected_repo",
+    "author_last_outcome_repo",
+    "author_open_prs_repo",
+    "days_since_author_last_pr_repo",
+    "author_prior_merge_rate_repo",
+    "repo_newcomer_merge_rate_90d"
+  ]
+}

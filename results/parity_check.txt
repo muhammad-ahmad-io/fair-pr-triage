@@ -1,0 +1,7 @@
+exact match on 36/48 features across 10 PRs
+author_followers             (current-state, expected)  e.g. [('usesend/usesend', 174, 439, np.int64(434)), ('eleutherai/lm-evaluation-harness', 4211, 3, np.int64(2))]
+repo_stars                   (current-state, expected)  e.g. [('usesend/usesend', 174, 4114.0, np.int64(4829)), ('eleutherai/lm-evaluation-harness', 4211, 12040.0, np.int64(14527))]
+repo_forks                   (current-state, expected)  e.g. [('usesend/usesend', 174, 357.0, np.int64(449)), ('eleutherai/lm-evaluation-harness', 4211, 3165.0, np.int64(3831))]
+repo_prior_merge_rate_90d    MISMATCH  e.g. [('usesend/usesend', 174, 0.7134846285789682, np.float64(0.7134845454545454)), ('eleutherai/lm-evaluation-harness', 4211, 0.6080636899171861, np.float64(0.6196587401574802))]
+repo_newcomer_merge_rate_90d MISMATCH  e.g. [('usesend/usesend', 174, 0.5637024369388628, np.float64(0.5893670588235294)), ('eleutherai/lm-evaluation-harness', 4211, 0.5591064557503206, np.float64(0.567451343283582))]
+repo_median_mer

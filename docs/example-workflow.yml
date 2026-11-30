@@ -1,0 +1,23 @@
+# Copy this file to .github/workflows/fair-pr-triage.yml in your repository.
+#
+# Why pull_request_target: PRs from forks get a read-only token under `pull_request`, so the action could not add
+# the optional label or comment. pull_request_target is safe here ONLY because this workflow never checks out or runs
+# the PR's code: Fair PR Triage reads PR metadata through the GitHub API and nothing else. Do not add a checkout step.
+name: Fair PR Triage
+
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write   # only used if you opt in to `comment` or `label`
+  contents: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: malikahmix/fair-pr-triage@v0.1.0
+        with:
+          comment: "false"     # default: results go to the job summary only, contributors never see a score
+          label: ""            # e.g. "triage: review later" to label low-priority PRs; empty = never label
