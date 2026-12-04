@@ -3,20 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Rank incoming GitHub pull requests by how likely they are to go unmerged, with reasons, without penalising first-time contributors." />
+    <title>Fair PR Triage: open-source pull request triage for GitHub maintainers</title>
+    <meta name="description" content="Fair PR Triage is an open-source tool that predicts which GitHub pull requests will get merged, explains every score, and keeps first-time contributors from being pushed back. Web app, Python package and GitHub Action." />
+    <meta name="keywords" content="Fair PR Triage, pull request triage, GitHub pull requests, code review, open source maintainers, PR prioritization, machine learning, explainable AI, fairness, first-time contributors, GitHub Action, Python" />
+    <meta name="author" content="Malik Muhammad Ahmad" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://fair-pr-triage.web.app/" />
     <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.png?v=3" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0c0c0e" />
-    <title>Fair PR Triage</title>
-    <meta property="og:title" content="Fair PR Triage" />
-    <meta property="og:description" content="Rank pull requests by risk, with reasons, without penalising first-time contributors." />
-    <meta property="og:image" content="/media/og.png" />
+
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fair PR Triage" />
+    <meta property="og:url" content="https://fair-pr-triage.web.app/" />
+    <meta property="og:title" content="Fair PR Triage: open-source pull request triage for GitHub" />
+    <meta property="og:description" content="Predicts which pull requests will land, shows the reasons, and keeps first-time contributors in the queue." />
+    <meta property="og:image" content="https://fair-pr-triage.web.app/media/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fair PR Triage: open-source pull request triage for GitHub" />
+    <meta name="twitter:description" content="Predicts which pull requests will land, shows the reasons, and keeps first-time contributors in the queue." />
+    <meta name="twitter:image" content="https://fair-pr-triage.web.app/media/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Fair PR Triage",
+        "alternateName": "fair-pr-triage",
+        "url": "https://fair-pr-triage.web.app/",
+        "description": "Open-source tool that predicts which GitHub pull requests will get merged within 30 days, explains every score, and applies a fairer threshold to first-time contributors.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Malik Muhammad Ahmad", "url": "https://github.com/muhammad-ahmad-io" },
+        "sameAs": [
+          "https://github.com/muhammad-ahmad-io/fair-pr-triage",
+          "https://pypi.org/project/fair-pr-triage/"
+        ],
+        "keywords": "pull request triage, GitHub, code review, machine learning, fairness, open source"
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Fair PR Triage</h1>
+      <p>Fair PR Triage is an open-source tool for GitHub maintainers. It estimates how likely a pull request is to be merged within 30 days, shows the reasons behind every score, and uses a fairer threshold so first-time contributors are not pushed to the back of the queue.</p>
+      <p>Install with <code>pip install fair-pr-triage</code>, run it as a GitHub Action, or use the web app.</p>
+      <p><a href="https://github.com/muhammad-ahmad-io/fair-pr-triage">Source code on GitHub</a> · <a href="https://pypi.org/project/fair-pr-triage/">Python package on PyPI</a></p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
